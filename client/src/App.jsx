@@ -74,13 +74,26 @@
 // }
 // export default App;
 
-import Studentdetail from "./Studentdetail";
+
+
+// import Studentdetail from "./Studentdetail";
+// function App() {
+//   return (<>
+//     <h1>Welcome to Dashboard..!</h1>
+//     <Studentdetail />
+//   </>);
+// }
+// export default App;
+
+
+import Profile from "./Profile.jsx";
 function App() {
   return (<>
-    <h1>Welcome to Dashboard..!</h1>
-    <Studentdetail />
+    <Profile name="Bhava" depart="IT" age={20} />
+    <Profile name="Prem" depart="IT" age={15} />
   </>);
 }
 export default App;
+
 
 

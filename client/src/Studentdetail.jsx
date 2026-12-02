@@ -1,4 +1,4 @@
-function StudentDetail() {
+function Studentdetail() {
     const name = "Bhava SM";
     const depart = "IT";
     const rollnum = "23it123";
@@ -11,4 +11,4 @@ function StudentDetail() {
         </>
     );
 }
-export default StudentDetail;
+export default Studentdetail;

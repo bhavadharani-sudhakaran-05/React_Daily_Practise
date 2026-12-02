@@ -58,21 +58,29 @@
 
 
 
+// function App() {
+//   const name = "Bhavadharani Sudhakaran";
+//   const depart = "Information Technology";
+//   const cgpa = 8.43;
+//   return (
+//     <>
+//       <h1>Student Details: </h1>
+//       <h2>Name: {name}</h2>
+//       <h2>Department:{depart}</h2>
+//       <h3>CGPA: {cgpa}</h3>
+//       <h4 style={{ color: "blue" }}>{cgpa >= 7 ? "Eligible" : "Not eligible"}</h4>
+//     </>
+//   );
+// }
+// export default App;
+
+import Studentdetail from "./Studentdetail";
 function App() {
-  const name = "Bhavadharani Sudhakaran";
-  const depart = "Information Technology";
-  const cgpa = 8.43;
-  return (
-    <>
-      <h1>Student Details: </h1>
-      <h2>Name: {name}</h2>
-      <h2>Department:{depart}</h2>
-      <h3>CGPA: {cgpa}</h3>
-      <h4 style={{ color: "blue" }}>{cgpa >= 7 ? "Eligible" : "Not eligible"}</h4>
-    </>
-  );
+  return (<>
+    <h1>Welcome to Dashboard..!</h1>
+    <Studentdetail />
+  </>);
 }
 export default App;
-
 
 

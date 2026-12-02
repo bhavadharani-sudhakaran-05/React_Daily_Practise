@@ -20,16 +20,59 @@
 
 
 
-function App()
-{
-  const arr=["Bhava","Thaddhi","Sachin","Hari"];
-   return (<>
-    <ul>
-      <li {arr.map((name) => (
-        <span>{name}</span>
-      ))}></li>
-    </ul>
+// function App()
+// {
+//   const arr=["Bhava","Thaddhi","Sachin","Hari"];
+//    return (<>
+//     <ul>
+//       <li {arr.map((name) => (
+//         <span>{name}</span>
+//       ))}></li>
+//     </ul>
+//     </>
+//    );
+// }
+// export default App;
+
+
+
+
+// import { useState } from "react";
+// function App() {
+//   const student = ["Arun", "Bala", "Kumar", "Ravi", "Ajay"];
+//   const [search, setSearch] = useState("");
+//   return (
+//     <> <h1>Search Element </h1>
+//       <input type="text" placeholder="required" value={search}
+//         onChange={(e) => setSearch(e.target.value)} />
+//       <ul>
+//         {
+//           student.filter((name) => name.toLowerCase().includes(search.toLowerCase()))
+//             .map((name) => (
+//               <li key={name}>{name}</li>
+//             ))}
+//       </ul>
+//     </>);
+// }
+// export default App;
+
+
+
+function App() {
+  const name = "Bhavadharani Sudhakaran";
+  const depart = "Information Technology";
+  const cgpa = 8.43;
+  return (
+    <>
+      <h1>Student Details: </h1>
+      <h2>Name: {name}</h2>
+      <h2>Department:{depart}</h2>
+      <h3>CGPA: {cgpa}</h3>
+      <h4 style={{ color: "blue" }}>{cgpa >= 7 ? "Eligible" : "Not eligible"}</h4>
     </>
-   );
+  );
 }
 export default App;
+
+
+

@@ -86,6 +86,8 @@
 // export default App;
 
 
+
+
 // import Profile from "./Profile.jsx";
 // function App() {
 //   return (<>
@@ -96,19 +98,31 @@
 // export default App;
 
 
+
+
+// import { useState } from "react";
+// function App() {
+//   const [count, setCount] = useState(0);
+
+//   return (<>
+//     <h1>Count:{count}</h1>
+//     <button style={{ color: "blue" }} onClick={() => setCount(count + 1)}>Increment</button><br></br>
+//     <br></br>
+//     <button style={{ color: "red" }} onClick={() => setCount(count - 1)}>Decrement</button><br></br>
+//     <br></br>
+//     <button style={{ color: "green" }} onClick={() => setCount(0)}>Reset</button><br></br>
+//     <br></br>
+//   </>);
+// }
+// export default App;
+
 import { useState } from "react";
 function App() {
-  const [count, setCount] = useState(0);
+    const [name, setName] = useState("");
+    return (<>
+        <h1>Hello, {name}!</h1>
+        <input type="text" value={name} onChange={(e) => { setName(e.target.value) }}></input>
+    </>);
 
-  return (<>
-    <h1>Count:{count}</h1>
-    <button style={{ color: "blue" }} onClick={() => setCount(count + 1)}>Increment</button><br></br>
-    <br></br>
-    <button style={{ color: "red" }} onClick={() => setCount(count - 1)}>Decrement</button><br></br>
-    <br></br>
-    <button style={{ color: "green" }} onClick={() => setCount(0)}>Reset</button><br></br>
-    <br></br>
-  </>);
 }
 export default App;
-

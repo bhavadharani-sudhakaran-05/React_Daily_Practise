@@ -116,13 +116,48 @@
 // }
 // export default App;
 
+
+
+// import { useState } from "react";
+// function App() {
+//     const [name, setName] = useState("");
+//     return (<>
+//         <h1>Hello, {name}!</h1>
+//         <input type="text" value={name} onChange={(e) => { setName(e.target.value) }}></input>
+//     </>);
+// }
+// export default App;
+
+
+
 import { useState } from "react";
 function App() {
     const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    function handleSubmit(e) {
+        e.preventDefault();
+        console.log(name);
+        console.log(email);
+        console.log(password);
+    }
     return (<>
-        <h1>Hello, {name}!</h1>
-        <input type="text" value={name} onChange={(e) => { setName(e.target.value) }}></input>
+        <form onSubmit={handleSubmit}>
+            <label>Name:</label>
+            <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+            <br></br>
+            <br></br>
+            <label>Email id:</label>
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <br></br>
+            <br></br>
+            <label>Password:</label>
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <br></br>
+            <br></br>
+            <button type="submit">Register</button>
+        </form>
     </>);
-
 }
+
 export default App;

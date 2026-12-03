@@ -86,14 +86,29 @@
 // export default App;
 
 
-import Profile from "./Profile.jsx";
+// import Profile from "./Profile.jsx";
+// function App() {
+//   return (<>
+//     <Profile name="Bhava" depart="IT" age={20} />
+//     <Profile name="Prem" depart="IT" age={15} />
+//   </>);
+// }
+// export default App;
+
+
+import { useState } from "react";
 function App() {
+  const [count, setCount] = useState(0);
+
   return (<>
-    <Profile name="Bhava" depart="IT" age={20} />
-    <Profile name="Prem" depart="IT" age={15} />
+    <h1>Count:{count}</h1>
+    <button style={{ color: "blue" }} onClick={() => setCount(count + 1)}>Increment</button><br></br>
+    <br></br>
+    <button style={{ color: "red" }} onClick={() => setCount(count - 1)}>Decrement</button><br></br>
+    <br></br>
+    <button style={{ color: "green" }} onClick={() => setCount(0)}>Reset</button><br></br>
+    <br></br>
   </>);
 }
 export default App;
-
-
 

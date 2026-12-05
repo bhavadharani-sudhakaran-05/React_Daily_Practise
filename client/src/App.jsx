@@ -175,15 +175,36 @@
 // }
 // export default App;
 
+
+
+
+
+// import { useState } from "react";
+// function App() {
+//     const [isLogout, setIslogout] = useState(false);
+//     return (<>
+//         {
+//             isLogout ? (<h1>Welcome Bhava..</h1>) : (<h1>Login please</h1>)
+//         }
+//         <button onClick={() => setIslogout(!isLogout)}>
+//             {isLogout ? "LOUGOUT" : "LOGIN"}
+//         </button>
+//     </>);
+// }
+// export default App;
+
+
 import { useState } from "react";
 function App() {
-    const [isLogout, setIslogout] = useState(false);
+    const [isLogout, setIsLogout] = useState(false);
     return (<>
+        <h1>Login status demo</h1>
         {
-            isLogout ? (<h1>Welcome Bhava..</h1>) : (<h1>Login please</h1>)
+            isLogout ? (<div><button style={{ backgroundColor: "darkgreen", color: "white" }}>Logged in</button><br></br><h2>Welcome Bhava..!</h2></div>)
+                : (<div><button style={{ backgroundColor: "darkred", color: "white" }}>Logged out</button><br></br><h2>Login please</h2> </div>)
         }
-        <button onClick={() => setIslogout(!isLogout)}>
-            {isLogout ? "LOUGOUT" : "LOGIN"}
+        <button onClick={() => setIsLogout(!isLogout)}>
+            {isLogout ? "Logout" : "Login"}
         </button>
     </>);
 }

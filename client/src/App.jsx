@@ -214,23 +214,72 @@
 
 
 
+
+// function App() {
+//     const result = [{ id: 1, name: "Bhava", role: "IT", salary: 45000 },
+//     { id: 2, name: "Bhuvana", role: "IT", salary: 40000 },
+//     { id: 3, name: "Prem", role: "IT", salary: 30000 }];
+//     return (<>
+//         {
+//             result.map((res) => (
+//                 <div key={res.id}>
+//                     <h2>Id:{res.id}</h2>
+//                     <h2>Name:{res.name}</h2>
+//                     <h2>Role:{res.role}</h2>
+//                     {
+//                         res.salary > 40000 ? (<div style={{ backgroundColor: "lightgray", width: "100px" }}>Highest Salary</div>) : (<div style={{ backgroundColor: "lightgreen", width: "100px" }}>Normal Salary</div>)
+//                     }
+//                 </div>
+//             ))
+//         }
+//     </>);
+// }
+// export default App;
+
+
+import { useState } from "react";
 function App() {
-    const result = [{ id: 1, name: "Bhava", role: "IT", salary: 45000 },
-    { id: 2, name: "Bhuvana", role: "IT", salary: 40000 },
-    { id: 3, name: "Prem", role: "IT", salary: 30000 }];
+    const [employee, setEmployee] = useState({ name: "", depart: "", cgpa: "" });
+    function handleChange(e) {
+        const { name, value } = e.target;
+        setEmployee({ ...employee, [name]: value });
+    }
+    function handleSubmit(e) {
+        e.preventDefault();
+        setSubmitted(employee);
+    }
+    const [submitted, setSubmitted] = useState(null);
     return (<>
-        {
-            result.map((res) => (
-                <div key={res.id}>
-                    <h2>Id:{res.id}</h2>
-                    <h2>Name:{res.name}</h2>
-                    <h2>Role:{res.role}</h2>
-                    {
-                        res.salary > 40000 ? (<div style={{ backgroundColor: "lightgray", width: "100px" }}>Highest Salary</div>) : (<div style={{ backgroundColor: "lightgreen", width: "100px" }}>Normal Salary</div>)
-                    }
-                </div>
-            ))
-        }
+        <h1>Student Information</h1>
+        <form onSubmit={handleSubmit}>
+            <input type="text"
+                placeholder="Enter ur name"
+                name="name"
+                value={employee.name}
+                onChange={handleChange} />
+            <br></br>
+            <input type="text"
+                placeholder="Enter ur depart"
+                name="depart"
+                value={employee.depart}
+                onChange={handleChange} />
+            <br></br>
+            <input type="text"
+                placeholder="Enter ur cgpa"
+                name="cgpa"
+                value={employee.cgpa}
+                onChange={handleChange} />
+            <br></br>
+            <button type="submit">submit</button>
+        </form>
+        {submitted && (
+            <div>
+                <h2>Student Details</h2>
+                <p>Name: {submitted.name}</p>
+                <p>Department: {submitted.depart}</p>
+                <p>CGPA: {submitted.cgpa}</p>
+            </div>
+        )}
     </>);
 }
 export default App;

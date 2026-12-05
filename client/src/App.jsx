@@ -164,13 +164,27 @@
 
 
 
+// import { useState } from "react";
+// function App() {
+//     const [name, setName] = useState("");
+//     return (<>
+//         <input type="text" placeholder="text" value={name} onChange={(e) => setName(e.target.value)} />
+//         <h1>Hello</h1>
+//         <h2>{name.length === 0 ? "Please enter ur name " : name}</h2>
+//     </>);
+// }
+// export default App;
+
 import { useState } from "react";
 function App() {
-    const [name, setName] = useState("");
+    const [isLogout, setIslogout] = useState(false);
     return (<>
-        <input type="text" placeholder="text" value={name} onChange={(e) => setName(e.target.value)} />
-        <h1>Hello</h1>
-        <h2>{name.length === 0 ? "Please enter ur name " : name}</h2>
+        {
+            isLogout ? (<h1>Welcome Bhava..</h1>) : (<h1>Login please</h1>)
+        }
+        <button onClick={() => setIslogout(!isLogout)}>
+            {isLogout ? "LOUGOUT" : "LOGIN"}
+        </button>
     </>);
 }
 export default App;

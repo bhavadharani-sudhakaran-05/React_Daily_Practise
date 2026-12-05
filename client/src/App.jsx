@@ -194,18 +194,43 @@
 // export default App;
 
 
-import { useState } from "react";
+
+
+// import { useState } from "react";
+// function App() {
+//     const [isLogout, setIsLogout] = useState(false);
+//     return (<>
+//         <h1>Login status demo</h1>
+//         {
+//             isLogout ? (<div><button style={{ backgroundColor: "darkgreen", color: "white" }}>Logged in</button><br></br><h2>Welcome Bhava..!</h2></div>)
+//                 : (<div><button style={{ backgroundColor: "darkred", color: "white" }}>Logged out</button><br></br><h2>Login please</h2> </div>)
+//         }
+//         <button onClick={() => setIsLogout(!isLogout)}>
+//             {isLogout ? "Logout" : "Login"}
+//         </button>
+//     </>);
+// }
+// export default App;
+
+
+
 function App() {
-    const [isLogout, setIsLogout] = useState(false);
+    const result = [{ id: 1, name: "Bhava", role: "IT", salary: 45000 },
+    { id: 2, name: "Bhuvana", role: "IT", salary: 40000 },
+    { id: 3, name: "Prem", role: "IT", salary: 30000 }];
     return (<>
-        <h1>Login status demo</h1>
         {
-            isLogout ? (<div><button style={{ backgroundColor: "darkgreen", color: "white" }}>Logged in</button><br></br><h2>Welcome Bhava..!</h2></div>)
-                : (<div><button style={{ backgroundColor: "darkred", color: "white" }}>Logged out</button><br></br><h2>Login please</h2> </div>)
+            result.map((res) => (
+                <div key={res.id}>
+                    <h2>Id:{res.id}</h2>
+                    <h2>Name:{res.name}</h2>
+                    <h2>Role:{res.role}</h2>
+                    {
+                        res.salary > 40000 ? (<div style={{ backgroundColor: "lightgray", width: "100px" }}>Highest Salary</div>) : (<div style={{ backgroundColor: "lightgreen", width: "100px" }}>Normal Salary</div>)
+                    }
+                </div>
+            ))
         }
-        <button onClick={() => setIsLogout(!isLogout)}>
-            {isLogout ? "Logout" : "Login"}
-        </button>
     </>);
 }
 export default App;

@@ -237,49 +237,108 @@
 // export default App;
 
 
-import { useState } from "react";
+
+
+// import { useState } from "react";
+// function App() {
+//     const [employee, setEmployee] = useState({ name: "", depart: "", cgpa: "" });
+//     function handleChange(e) {
+//         const { name, value } = e.target;
+//         setEmployee({ ...employee, [name]: value });
+//     }
+//     function handleSubmit(e) {
+//         e.preventDefault();
+//         setSubmitted(employee);
+//     }
+//     const [submitted, setSubmitted] = useState(null);
+//     return (<>
+//         <h1>Student Information</h1>
+//         <form onSubmit={handleSubmit}>
+//             <input type="text"
+//                 placeholder="Enter ur name"
+//                 name="name"
+//                 value={employee.name}
+//                 onChange={handleChange} />
+//             <br></br>
+//             <input type="text"
+//                 placeholder="Enter ur depart"
+//                 name="depart"
+//                 value={employee.depart}
+//                 onChange={handleChange} />
+//             <br></br>
+//             <input type="text"
+//                 placeholder="Enter ur cgpa"
+//                 name="cgpa"
+//                 value={employee.cgpa}
+//                 onChange={handleChange} />
+//             <br></br>
+//             <button type="submit">submit</button>
+//         </form>
+//         {submitted && (
+//             <div>
+//                 <h2>Student Details</h2>
+//                 <p>Name: {submitted.name}</p>
+//                 <p>Department: {submitted.depart}</p>
+//                 <p>CGPA: {submitted.cgpa}</p>
+//             </div>
+//         )}
+//     </>);
+// }
+// export default App;
+
+
+
+import { useState, useEffect } from "react";
+
 function App() {
-    const [employee, setEmployee] = useState({ name: "", depart: "", cgpa: "" });
-    function handleChange(e) {
-        const { name, value } = e.target;
-        setEmployee({ ...employee, [name]: value });
-    }
-    function handleSubmit(e) {
-        e.preventDefault();
-        setSubmitted(employee);
-    }
-    const [submitted, setSubmitted] = useState(null);
-    return (<>
-        <h1>Student Information</h1>
-        <form onSubmit={handleSubmit}>
-            <input type="text"
-                placeholder="Enter ur name"
-                name="name"
-                value={employee.name}
-                onChange={handleChange} />
-            <br></br>
-            <input type="text"
-                placeholder="Enter ur depart"
-                name="depart"
-                value={employee.depart}
-                onChange={handleChange} />
-            <br></br>
-            <input type="text"
-                placeholder="Enter ur cgpa"
-                name="cgpa"
-                value={employee.cgpa}
-                onChange={handleChange} />
-            <br></br>
-            <button type="submit">submit</button>
-        </form>
-        {submitted && (
-            <div>
-                <h2>Student Details</h2>
-                <p>Name: {submitted.name}</p>
-                <p>Department: {submitted.depart}</p>
-                <p>CGPA: {submitted.cgpa}</p>
-            </div>
-        )}
-    </>);
+
+    const [users, setUsers] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+
+        async function fetchUsers() {
+            try {
+                const response = await fetch(
+                    "https://jsonplaceholder.typicode.com/users"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch users");
+                }
+
+                const data = await response.json();
+
+                setUsers(data);
+
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fetchUsers();
+
+    }, []);
+
+    if (loading) return <h2>Loading...</h2>;
+
+    if (error) return <h2>Error: {error}</h2>;
+
+    return (
+        <>
+            <h1>Users</h1>
+
+            {users.map(user => (
+                <div key={user.id}>
+                    <h3>{user.name}</h3>
+                    <p>{user.email}</p>
+                </div>
+            ))}
+        </>
+    );
 }
+
 export default App;

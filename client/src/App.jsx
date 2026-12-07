@@ -288,57 +288,85 @@
 
 
 
+// import { useState, useEffect } from "react";
+// function App() {
+//     const [users, setUsers] = useState([]);
+//     const [loading, setLoading] = useState(true);
+//     const [error, setError] = useState("");
+//     useEffect(() => {
+//         async function fetchUsers() {
+//             try {
+//                 const response = await fetch(
+//                     "https://jsonplaceholder.typicode.com/users"
+//                 );
+//                 if (!response.ok) {
+//                     throw new Error("Failed to fetch users");
+//                 }
+//                 const data = await response.json();
+//                 setUsers(data);
+//             } catch (err) {
+//                 setError(err.message);
+//             } finally {
+//                 setLoading(false);
+//             }
+//         }
+//         fetchUsers();
+//     }, []);
+//     if (loading) return <h2>Loading...</h2>;
+//     if (error) return <h2>Error: {error}</h2>;
+//     return (
+//         <>
+//             <h1>Users</h1>
+//             {users.map(user => (
+//                 <div key={user.id}>
+//                     <h3>{user.name}</h3>
+//                     <p>{user.email}</p>
+//                 </div>
+//             ))}
+//         </>
+//     );
+// }
+// export default App;
+
+
+
 import { useState, useEffect } from "react";
-
 function App() {
-
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-
     useEffect(() => {
-
-        async function fetchUsers() {
+        async function fetchUser() {
             try {
-                const response = await fetch(
-                    "https://jsonplaceholder.typicode.com/users"
-                );
-
+                const response = await fetch("https://jsonplaceholder.typicode.com/users");
                 if (!response.ok) {
-                    throw new Error("Failed to fetch users");
+                    throw new Error("Failed to fetch data");
                 }
-
                 const data = await response.json();
-
                 setUsers(data);
-
             } catch (err) {
                 setError(err.message);
             } finally {
                 setLoading(false);
             }
         }
-
-        fetchUsers();
-
+        fetchUser();
     }, []);
-
-    if (loading) return <h2>Loading...</h2>;
-
-    if (error) return <h2>Error: {error}</h2>;
-
     return (
         <>
-            <h1>Users</h1>
-
-            {users.map(user => (
-                <div key={user.id}>
-                    <h3>{user.name}</h3>
-                    <p>{user.email}</p>
-                </div>
-            ))}
+            <h1>User Dashboard</h1>
+            {loading && <h2>Loading...</h2>}
+            {error && <h2>Error: {error}</h2>}
+            {
+                users.map((user) => {
+                    return (
+                        <div key={user.id}>
+                            <h2>{user.name}</h2>
+                            <h2>{user.email}</h2>
+                        </div>);
+                })
+            }
         </>
     );
 }
-
 export default App;

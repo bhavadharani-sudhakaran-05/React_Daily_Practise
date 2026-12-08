@@ -373,39 +373,185 @@
 
 
 
-import { useState, useEffect } from "react";
+// import { useState, useEffect } from "react";
+// import axios from "axios";
+// function App() {
+//     const [users, setUsers] = useState([]);
+//     const [loading, setLoading] = useState(true);
+//     const [error, setError] = useState("");
+//     useEffect(() => {
+//         async function fetchUsers() {
+//             try {
+//                 const response = await axios.get(
+//                     "https://jsonplaceholder.typicode.com/users"
+//                 );
+//                 setUsers(response.data);
+//             } catch (err) {
+//                 setError(err.message);
+//             } finally {
+//                 setLoading(false);
+//             }
+//         }
+//         fetchUsers();
+//     }, []);
+//     if (loading) return <h2>Loading...</h2>;
+//     if (error) return <h2>Error: {error}</h2>;
+//     return (
+//         <>
+//             <h1>Users Dashboard</h1>
+//             {users.map(user => (
+//                 <div key={user.id}>
+//                     <h3>{user.name}</h3>
+//                     <p>{user.email}</p>
+//                 </div>
+//             ))}
+//         </>
+//     );
+// }
+// export default App;
+
+
+
+// import { useState, useEffect } from "react";
+
+// function Register(){
+//     const [student,setStudent]=useState({
+//         name:"",
+//         dept:"",
+//         cgpa:""
+//     })
+//     function handleSubmit(e){
+//         e.preventDefault()
+//         console.log(student)
+//     }
+
+//     function handleChange(e){
+//         const {name,value}=e.target
+//         setStudent(prev=>({
+//             ...prev,
+//             [name]:value
+//         }))
+//     }
+
+
+//     return(
+//         <>
+//         <h2>Student Registration</h2>
+//         <br/>
+//         <form onSubmit={handleSubmit}>
+//         <label>Name:</label>
+//         <br/>
+//         <input type="text" 
+//         name="name"
+//         placeholder="Enter name"
+//         value={student.name} 
+//         onChange={handleChange}/>
+//         <br/>
+//         <label>Department:</label>
+//         <br/>
+//         <input type="text"
+//          placeholder="Enter Dept"
+//          name="dept"
+//          value={student.dept} 
+//          onChange={handleChange}/>
+//         <br/>
+//         <label>CGPA:</label>
+//         <br/>
+//         <input type="text" 
+//         name="cgpa"
+//         placeholder="Enter CGPA"
+//         value={student.cgpa} 
+//         onChange={handleChange}/>
+//         <br/>
+//         <button type="submit">Add student</button>
+//         </form>
+
+//         </>
+//     )
+// }
+
+// export default Register
+
 import axios from "axios";
-function App() {
-    const [users, setUsers] = useState([]);
-    const [loading, setLoading] = useState(true);
+import { useState } from "react";
+function Register() {
+    const [name, setName] = useState("")
+    const [email, setEmail] = useState("")
+    const [newUser, setNewUser] = useState(null)
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-    useEffect(() => {
-        async function fetchUsers() {
-            try {
-                const response = await axios.get(
-                    "https://jsonplaceholder.typicode.com/users"
-                );
-                setUsers(response.data);
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        setLoading(true);
+        setError("");
+        setNewUser(null)
+
+        try {
+            const response = await axios.post("https://jsonplaceholder.typicode.com/users", {
+                name: name,
+                email: email
+            })
+            console.log(response.data);
+            setNewUser(response.data);
+            setEmail("");
+            setName("")
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false)
         }
-        fetchUsers();
-    }, []);
-    if (loading) return <h2>Loading...</h2>;
-    if (error) return <h2>Error: {error}</h2>;
+    }
     return (
-        <>
-            <h1>Users Dashboard</h1>
-            {users.map(user => (
-                <div key={user.id}>
-                    <h3>{user.name}</h3>
-                    <p>{user.email}</p>
+        <div>
+            <h1>Add New User</h1>
+
+            <form onSubmit={handleSubmit}>
+                <div>
+                    <label>Name:</label>
+                    <input
+                        type="text"
+                        placeholder="Enter your name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                    />
                 </div>
-            ))}
-        </>
+
+                <br />
+
+                <div>
+                    <label>Email:</label>
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                    />
+                </div>
+
+                <br />
+
+                <button type="submit" disabled={loading}>
+                    {loading ? "Adding..." : "Add User"}
+                </button>
+
+                {error && <p style={{ color: "red" }}>Error: {error}</p>}
+
+                {newUser && (
+                    <div>
+                        <h2>User Added Successfully!</h2>
+                        <p>ID: {newUser.id}</p>
+                        <p>Name: {newUser.name}</p>
+                        <p>Email: {newUser.email}</p>
+                    </div>
+                )}
+            </form>
+
+
+        </div>
     );
 }
-export default App;
+
+export default Register;

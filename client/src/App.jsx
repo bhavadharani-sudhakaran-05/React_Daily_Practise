@@ -472,6 +472,10 @@
 
 // export default Register
 
+
+
+
+
 import axios from "axios";
 import { useState } from "react";
 function Register() {
@@ -480,13 +484,11 @@ function Register() {
     const [newUser, setNewUser] = useState(null)
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-
     async function handleSubmit(e) {
         e.preventDefault();
         setLoading(true);
         setError("");
         setNewUser(null)
-
         try {
             const response = await axios.post("https://jsonplaceholder.typicode.com/users", {
                 name: name,
@@ -505,7 +507,6 @@ function Register() {
     return (
         <div>
             <h1>Add New User</h1>
-
             <form onSubmit={handleSubmit}>
                 <div>
                     <label>Name:</label>
@@ -517,9 +518,7 @@ function Register() {
                         required
                     />
                 </div>
-
                 <br />
-
                 <div>
                     <label>Email:</label>
                     <input
@@ -530,15 +529,11 @@ function Register() {
                         required
                     />
                 </div>
-
                 <br />
-
                 <button type="submit" disabled={loading}>
                     {loading ? "Adding..." : "Add User"}
                 </button>
-
                 {error && <p style={{ color: "red" }}>Error: {error}</p>}
-
                 {newUser && (
                     <div>
                         <h2>User Added Successfully!</h2>
@@ -548,10 +543,7 @@ function Register() {
                     </div>
                 )}
             </form>
-
-
         </div>
     );
 }
-
 export default Register;

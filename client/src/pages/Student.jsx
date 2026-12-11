@@ -5,4 +5,4 @@ function Student() {
         <h2>Department for each student</h2>
     </>);
 }
-export default Student();
+export default Student;

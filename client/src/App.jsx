@@ -472,74 +472,94 @@
 
 
 
-import axios from "axios";
-import { useState } from "react";
+// import axios from "axios";
+// import { useState } from "react";
+// function App() {
+//     const [name, setName] = useState("")
+//     const [email, setEmail] = useState("")
+//     const [newUser, setNewUser] = useState(null)
+//     const [loading, setLoading] = useState(false);
+//     const [error, setError] = useState("");
+//     async function handleSubmit(e) {
+//         e.preventDefault();
+//         setLoading(true);
+//         setError("");
+//         setNewUser(null);
+//         try {
+//             const response = await axios.post("https://jsonplaceholder.typicode.com/users", {
+//                 name: name,
+//                 email: email
+//             })
+//             console.log(response.data);
+//             setNewUser(response.data);
+//             setEmail("");
+//             setName("")
+//         } catch (err) {
+//             setError(err.message);
+//         } finally {
+//             setLoading(false)
+//         }
+//     }
+//     return (
+//         <div>
+//             <h1>Add New User</h1>
+//             <form onSubmit={handleSubmit}>
+//                 <div>
+//                     <label>Name:</label>
+//                     <input
+//                         type="text"
+//                         placeholder="Enter your name"
+//                         value={name}
+//                         onChange={(e) => setName(e.target.value)}
+//                         required
+//                     />
+//                 </div>
+//                 <br />
+//                 <div>
+//                     <label>Email:</label>
+//                     <input
+//                         type="email"
+//                         placeholder="Enter your email"
+//                         value={email}
+//                         onChange={(e) => setEmail(e.target.value)}
+//                         required
+//                     />
+//                 </div>
+//                 <br />
+//                 <button type="submit" disabled={loading}>
+//                     {loading ? "Adding..." : "Add User"}
+//                 </button>
+//                 {error && <p style={{ color: "red" }}>Error: {error}</p>}
+//                 {newUser && (
+//                     <div>
+//                         <h2>User Added Successfully!</h2>
+//                         <p>ID: {newUser.id}</p>
+//                         <p>Name: {newUser.name}</p>
+//                         <p>Email: {newUser.email}</p>
+//                     </div>
+//                 )}
+//             </form>
+//         </div>
+//     );
+// }
+// export default App;
+
+
+
+
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Student from "./pages/Student";
+import Register from "./pages/Register";
 function App() {
-    const [name, setName] = useState("")
-    const [email, setEmail] = useState("")
-    const [newUser, setNewUser] = useState(null)
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
-    async function handleSubmit(e) {
-        e.preventDefault();
-        setLoading(true);
-        setError("");
-        setNewUser(null);
-        try {
-            const response = await axios.post("https://jsonplaceholder.typicode.com/users", {
-                name: name,
-                email: email
-            })
-            console.log(response.data);
-            setNewUser(response.data);
-            setEmail("");
-            setName("")
-        } catch (err) {
-            setError(err.message);
-        } finally {
-            setLoading(false)
-        }
-    }
-    return (
-        <div>
-            <h1>Add New User</h1>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label>Name:</label>
-                    <input
-                        type="text"
-                        placeholder="Enter your name"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                    />
-                </div>
-                <br />
-                <div>
-                    <label>Email:</label>
-                    <input
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-                </div>
-                <br />
-                <button type="submit" disabled={loading}>
-                    {loading ? "Adding..." : "Add User"}
-                </button>
-                {error && <p style={{ color: "red" }}>Error: {error}</p>}
-                {newUser && (
-                    <div>
-                        <h2>User Added Successfully!</h2>
-                        <p>ID: {newUser.id}</p>
-                        <p>Name: {newUser.name}</p>
-                        <p>Email: {newUser.email}</p>
-                    </div>
-                )}
-            </form>
-        </div>
-    );
+    return (<>
+        <Navbar />
+        <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/student" element={<Student />} />
+            <Route path="/register" element={<Register />} />
+        </Routes>
+    </>);
 }
 export default App;

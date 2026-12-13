@@ -547,19 +547,23 @@
 
 
 
+
+
+//Date on: 13-12-2026
+
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Home from "./pages/Home";
-import Student from "./pages/Student";
-import Register from "./pages/Register";
+import Student from "./Student";
+
 function App() {
-    return (<>
-        <Navbar />
-        <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/student" element={<Student />} />
-            <Route path="/register" element={<Register />} />
-        </Routes>
-    </>);
+    return (
+        <>
+            <Routes>
+                <Route path="/student" element={<Student />} />
+            </Routes>
+        </>
+    );
 }
+
 export default App;
+
+

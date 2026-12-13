@@ -550,20 +550,19 @@
 
 
 //Date on: 13-12-2026
-
 import { Routes, Route } from "react-router-dom";
 import Student from "./Student";
-
+import Studentdetail from "./Studentdetail";
 function App() {
     return (
         <>
             <Routes>
                 <Route path="/student" element={<Student />} />
+                <Route path="/student/:id" element={<Studentdetail />} />
             </Routes>
         </>
     );
 }
-
 export default App;
 
 

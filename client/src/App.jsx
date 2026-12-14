@@ -590,18 +590,30 @@
 
 
 //date 14.12.2026
-import UserContext from "./UserContext";
-import Profile from "./Profile";
-function App() {
-    const name = "Bhavadharani ";
-    const depart = "Information technology";
-    return (<>
-        <UserContext.Provider value={{ name, depart }}>
-            <Profile />
-        </UserContext.Provider>
-    </>);
+// import UserContext from "./UserContext";
+// import Profile from "./Profile";
+// function App() {
+//     const name = "Bhavadharani ";
+//     const depart = "Information technology";
+//     return (<>
+//         <UserContext.Provider value={{ name, depart }}>
+//             <Profile />
+//         </UserContext.Provider>
+//     </>);
 
+// }
+// export default App;
+
+
+//date 14.12.26 (11.56)
+import Usetoggle from "./Usetoggle";
+function App() {
+    const { toggle, change } = Usetoggle();
+    return (
+        <>
+            <h1>{toggle ? "ON" : "OFF"}</h1>
+            <button onClick={change}>Change</button>
+        </>
+    );
 }
 export default App;
-
-

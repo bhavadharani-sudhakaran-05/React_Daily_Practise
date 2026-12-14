@@ -622,18 +622,42 @@
 
 
 //useref
+// import { useRef } from "react";
+// function App() {
+//     const inputRef = useRef(null);
+//     function handleButton() {
+//         inputRef.current.focus();
+//         alert(inputRef.current.value);
+//     }
+//     return (
+//         <>
+//             <lable>Name:</lable>
+//             <input type="text" ref={inputRef} placeholder="enter ur name" />
+//             <button onClick={handleButton}>Click</button>
+//         </>
+//     );
+// }
+// export default App;
+
+
+
 import { useRef } from "react";
 function App() {
     const inputRef = useRef(null);
     function handleButton() {
         inputRef.current.focus();
-        alert(inputRef.current.value);
+        console.log(inputRef.current.value);
+    }
+    function clear() {
+        inputRef.current.value = " ";
+        console.log(inputRef.current.value);
     }
     return (
         <>
             <lable>Name:</lable>
             <input type="text" ref={inputRef} placeholder="enter ur name" />
             <button onClick={handleButton}>Click</button>
+            <button onClick={clear}>Clear</button>
         </>
     );
 }

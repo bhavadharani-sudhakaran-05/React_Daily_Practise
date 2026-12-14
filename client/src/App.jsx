@@ -641,24 +641,46 @@
 
 
 
-import { useRef } from "react";
+// import { useRef } from "react";
+// function App() {
+//     const inputRef = useRef(null);
+//     function handleButton() {
+//         inputRef.current.focus();
+//         console.log(inputRef.current.value);
+//     }
+//     function clear() {
+//         inputRef.current.value = " ";
+//         console.log(inputRef.current.value);
+//     }
+//     return (
+//         <>
+//             <lable>Name:</lable>
+//             <input type="text" ref={inputRef} placeholder="enter ur name" />
+//             <button onClick={handleButton}>Click</button>
+//             <button onClick={clear}>Clear</button>
+//         </>
+//     );
+// }
+// export default App;
+
+
+
+//useMemo
+import { useState, useMemo } from "react";
 function App() {
-    const inputRef = useRef(null);
-    function handleButton() {
-        inputRef.current.focus();
-        console.log(inputRef.current.value);
-    }
-    function clear() {
-        inputRef.current.value = " ";
-        console.log(inputRef.current.value);
-    }
-    return (
-        <>
-            <lable>Name:</lable>
-            <input type="text" ref={inputRef} placeholder="enter ur name" />
-            <button onClick={handleButton}>Click</button>
-            <button onClick={clear}>Clear</button>
-        </>
-    );
+    const [marks, setMarks] = useState(50);
+    const [count, setCount] = useState(0);
+    const result = useMemo(() => {
+        console.log("Calculating square...");
+        let result = marks * marks;
+        return result;
+    }, [marks]);
+    return (<>
+        <h2>Count: {count}</h2>
+        <h2>Marks: {marks}</h2>
+        <h2>Square: {result}</h2>
+        <button onClick={() => setCount(prev => prev + 1)}>Count++</button>
+        <button onClick={() => setMarks(prev => prev + 10)}>Marks+10</button>
+    </>);
 }
 export default App;

@@ -549,19 +549,58 @@
 
 
 
-//Date on: 13-12-2026
-import { Routes, Route } from "react-router-dom";
-import Student from "./Student";
-import Studentdetail from "./Studentdetail";
+// import { Routes, Route } from "react-router-dom";
+// import Navbar from "./components/Navbar";
+// import Home from "./pages/Home";
+// import Student from "./pages/Student";
+// import Register from "./pages/Register";
+// function App() {
+//     return (<>
+//         <Navbar />
+//         <Routes>
+//             <Route path="/" element={<Home />} />
+//             <Route path="/student" element={<Student />} />
+//             <Route path="/register" element={<Register />} />
+//         </Routes>
+//     </>);
+// }
+// export default App;
+
+
+
+
+//date 13.12.2026
+// import { Routes, Route } from "react-router-dom";
+// import Student from "./Student";
+// import Studentdetail from "./Studentdetail";
+
+// function App() {
+//     return (
+//         <>
+//             <Routes>
+//                 <Route path="/student" element={<Student />} />
+//                 <Route path="/student/:id" element={<Studentdetail />} />
+//             </Routes>
+//         </>
+//     );
+// }
+
+// export default App;
+
+
+
+//date 14.12.2026
+import UserContext from "./UserContext";
+import Profile from "./Profile";
 function App() {
-    return (
-        <>
-            <Routes>
-                <Route path="/student" element={<Student />} />
-                <Route path="/student/:id" element={<Studentdetail />} />
-            </Routes>
-        </>
-    );
+    const name = "Bhavadharani ";
+    const depart = "Information technology";
+    return (<>
+        <UserContext.Provider value={{ name, depart }}>
+            <Profile />
+        </UserContext.Provider>
+    </>);
+
 }
 export default App;
 

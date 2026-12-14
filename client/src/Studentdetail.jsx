@@ -42,3 +42,4 @@ function Studentdetail() {
     );
 }
 export default Studentdetail;
+//date 13.12.2026

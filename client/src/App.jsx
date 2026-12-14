@@ -606,13 +606,34 @@
 
 
 //date 14.12.26 (11.56)
-import Usetoggle from "./Usetoggle";
+// import Usetoggle from "./Usetoggle";
+// function App() {
+//     const { toggle, change } = Usetoggle();
+//     return (
+//         <>
+//             <h1>{toggle ? "ON" : "OFF"}</h1>
+//             <button onClick={change}>Change</button>
+//         </>
+//     );
+// }
+// export default App;
+
+
+
+
+//useref
+import { useRef } from "react";
 function App() {
-    const { toggle, change } = Usetoggle();
+    const inputRef = useRef(null);
+    function handleButton() {
+        inputRef.current.focus();
+        alert(inputRef.current.value);
+    }
     return (
         <>
-            <h1>{toggle ? "ON" : "OFF"}</h1>
-            <button onClick={change}>Change</button>
+            <lable>Name:</lable>
+            <input type="text" ref={inputRef} placeholder="enter ur name" />
+            <button onClick={handleButton}>Click</button>
         </>
     );
 }

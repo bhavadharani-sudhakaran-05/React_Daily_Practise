@@ -666,21 +666,47 @@
 
 
 //useMemo
-import { useState, useMemo } from "react";
+// import { useState, useMemo } from "react";
+// function App() {
+//     const [marks, setMarks] = useState(50);
+//     const [count, setCount] = useState(0);
+//     const result = useMemo(() => {
+//         console.log("Calculating square...");
+//         let result = marks * marks;
+//         return result;
+//     }, [marks]);
+//     return (<>
+//         <h2>Count: {count}</h2>
+//         <h2>Marks: {marks}</h2>
+//         <h2>Square: {result}</h2>
+//         <button onClick={() => setCount(prev => prev + 1)}>Count++</button>
+//         <button onClick={() => setMarks(prev => prev + 10)}>Marks+10</button>
+//     </>);
+// }
+// export default App;
+
+
+
+//useCallback
+
+import { useState, useCallback } from "react";
 function App() {
-    const [marks, setMarks] = useState(50);
     const [count, setCount] = useState(0);
-    const result = useMemo(() => {
-        console.log("Calculating square...");
-        let result = marks * marks;
-        return result;
-    }, [marks]);
-    return (<>
-        <h2>Count: {count}</h2>
-        <h2>Marks: {marks}</h2>
-        <h2>Square: {result}</h2>
-        <button onClick={() => setCount(prev => prev + 1)}>Count++</button>
-        <button onClick={() => setMarks(prev => prev + 10)}>Marks+10</button>
-    </>);
+
+    const handleClick = useCallback(() => {
+        console.log("Button clicked");
+    }, []);
+    return (
+        <>
+            <h2>Count: {count}</h2>
+            <button onClick={() => setCount(prev => prev + 1)}>
+                Increase
+            </button>
+            <button onClick={handleClick}>
+                Click Me
+            </button>
+        </>
+    );
 }
+
 export default App;

@@ -689,22 +689,91 @@
 
 //useCallback
 
-import { useState, useCallback } from "react";
-function App() {
-    const [count, setCount] = useState(0);
+// import { useState, useCallback } from "react";
+// function App() {
+//     const [count, setCount] = useState(0);
 
-    const handleClick = useCallback(() => {
-        console.log("Button clicked");
-    }, []);
-    return (
-        <>
-            <h2>Count: {count}</h2>
-            <button onClick={() => setCount(prev => prev + 1)}>
-                Increase
-            </button>
-            <button onClick={handleClick}>
+//     const handleClick = useCallback(() => {
+//         console.log("Button clicked");
+//     }, []);
+// return (
+//     <>
+//         <h2>Count: {count}</h2>
+//         <button onClick={() => setCount(prev => prev + 1)}>
+//             Increase
+//         </button>
+{/* <button onClick={handleClick}>
                 Click Me
             </button>
+        </>
+    );
+}
+
+export default App; */}
+
+
+
+import { useState } from "react";
+
+function App() {
+    const [task, setTask] = useState("");
+    const [todos, setTodos] = useState([]);
+
+    function addTask() {
+        if (task.trim() === "") return;
+
+        setTodos([...todos, { text: task, completed: false }]);
+        setTask("");
+    }
+
+    function deleteTask(index) {
+        setTodos(todos.filter((_, i) => i !== index));
+    }
+
+    function completeTask(index) {
+        setTodos(
+            todos.map((todo, i) =>
+                i === index
+                    ? { ...todo, completed: !todo.completed }
+                    : todo
+            )
+        );
+    }
+
+    return (
+        <>
+            <h1>Todo List</h1>
+
+            <input
+                type="text"
+                placeholder="Enter task"
+                value={task}
+                onChange={(e) => setTask(e.target.value)}
+            />
+
+            <button onClick={addTask}>Add</button>
+
+            <ul>
+                {todos.map((todo, index) => (
+                    <li key={index}>
+                        <span
+                            style={{
+                                textDecoration: todo.completed ? "line-through" : "none"
+                            }}
+                        >
+                            {todo.text}
+                        </span>
+
+                        <button onClick={() => completeTask(index)}>
+                            {todo.completed ? "Undo" : "Complete"}
+                        </button>
+
+                        <button onClick={() => deleteTask(index)}>
+                            Delete
+                        </button>
+                    </li>
+                ))}
+            </ul>
         </>
     );
 }
